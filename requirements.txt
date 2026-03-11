@@ -13,3 +13,4 @@ pyarrow
 
 # 其他依赖
 bitsandbytes>=0.41.0
+swanlab
