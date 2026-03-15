@@ -1,0 +1,92 @@
+experiment:
+  name: "Qwen2.5-14B-Runnable-Scaffold-LoRA-v3"
+  seed: 42
+
+paths:
+  model_id: "/mnt/d/models/Qwen2.5-Coder-14B-Instruct"
+  dataset_path: "../sft_data_v1/websight_stage1_sft_v2_subset.jsonl"
+  output_dir: "../output/Qwen2.5-Coder-Scaffold-Stage1-v3"
+  hf_datasets_cache: "/mnt/d/hf_cache/datasets"
+  hf_hub_cache: "/mnt/d/hf_cache/hub"
+  transformers_cache: "/mnt/d/hf_cache/hub"
+
+deepspeed:
+  config_path: "config/ds_zero2.json"
+
+data:
+  max_length: 4096
+  validation_size: 500
+  num_proc: 8
+
+prompt:
+  system_prompt: >
+    You are a shallow DOM scaffold generator.
+    Generate only a shallow HTML scaffold from the user's webpage idea.
+    Keep only:
+    - the html root
+    - required stylesheet link tags
+    - the body-to-skeleton path
+    - the first parallel scaffold DOM elements
+    - their original class attributes
+    Do not generate:
+    - DOCTYPE
+    - head
+    - meta
+    - title
+    - text content
+    - images
+    - buttons
+    - forms
+    - deep nested content
+    - explanations
+    - markdown
+    Output only the scaffold HTML.
+
+tokenizer:
+  use_fast: false
+  trust_remote_code: true
+  padding_side: "right"
+
+model:
+  trust_remote_code: true
+  dtype: "bfloat16"
+
+lora:
+  task_type: "CAUSAL_LM"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  inference_mode: false
+
+train:
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  num_train_epochs: 3
+  learning_rate: 1.5e-5
+  logging_steps: 10
+  save_steps: 200
+  eval_steps: 200
+  lr_scheduler_type: "cosine"
+  warmup_steps: 100
+  gradient_checkpointing: true
+  bf16: true
+  fp16: false
+  report_to: "none"
+  remove_unused_columns: false
+  ddp_find_unused_parameters: false
+  dataloader_num_workers: 2
+
+swanlab:
+  enabled: true
+  project: "Block-level-Autoregressive-Design-to-Code"
+  experiment_name: "Qwen2.5-14B-Stage1-Runnable-Scaffold-v3"
+  dataset_name: "WebSight-v0.2-Runnable-Scaffold"
