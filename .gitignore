@@ -1,4 +1,7 @@
 __pycache__
 sft_data/
-
+sft_data_v0/
+sft_data_v1/
+output/
 CLAUDE.md
+
