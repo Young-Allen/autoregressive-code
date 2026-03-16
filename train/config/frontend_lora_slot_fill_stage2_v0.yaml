@@ -1,0 +1,79 @@
+experiment:
+  name: "Qwen2.5-14B-NodeExpansion-LoRA-Stage2-v1"
+  seed: 42
+
+paths:
+  model_id: "/mnt/d/models/Qwen2.5-Coder-14B-Instruct"
+  stage1_lora_path: "/output/Qwen2.5-Coder-Scaffold-Stage1-v5/checkpoint-4000"
+  dataset_path: "../../sft_data/v2/stage2_slot_fill.jsonl"
+  output_dir: "../../output/Qwen2.5-Coder-NodeExpansion-Stage2-v1"
+  hf_datasets_cache: "/mnt/d/hf_cache/datasets"
+  hf_hub_cache: "/mnt/d/hf_cache/hub"
+  transformers_cache: "/mnt/d/hf_cache/hub"
+
+deepspeed:
+  config_path: "ds_zero2.json"
+
+stage1:
+  merge_stage1_lora: true
+  save_merged_model: false
+  merged_model_save_path: "../../output/Qwen2.5-Coder-Stage1-Merged"
+
+data:
+  max_length: 4096
+  validation_size: 1000
+  num_proc: 8
+
+prompt:
+  system_prompt: >
+    You are a professional frontend code generation expert. Generate the full HTML content for the target scaffold node based on the webpage description and the existing scaffold.
+  use_dataset_instruction: true
+
+tokenizer:
+  use_fast: false
+  trust_remote_code: true
+  padding_side: "right"
+
+model:
+  trust_remote_code: true
+  dtype: "bfloat16"
+
+lora:
+  task_type: "CAUSAL_LM"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  inference_mode: false
+
+train:
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  num_train_epochs: 2
+  learning_rate: 0.00001
+  logging_steps: 10
+  save_steps: 500
+  eval_steps: 500
+  lr_scheduler_type: "cosine"
+  warmup_steps: 300
+  gradient_checkpointing: true
+  bf16: true
+  fp16: false
+  report_to: "none"
+  remove_unused_columns: false
+  ddp_find_unused_parameters: false
+  dataloader_num_workers: 2
+
+swanlab:
+  enabled: true
+  project: "Block-level-Autoregressive-Design-to-Code"
+  experiment_name: "Qwen2.5-14B-Stage2-NodeExpansion-v1"
+  dataset_name: "WebSight-v0.2-NodeExpansion"
