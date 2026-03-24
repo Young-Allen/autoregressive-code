@@ -12,9 +12,9 @@ from tqdm import tqdm
 # Config
 # =========================
 
-DATASET_ROOT = "/mnt/d/datasets/WebSight/v0.2"
-OUTPUT_DIR = "../sft_data/v2"
-OUTPUT_PATH = os.path.join(OUTPUT_DIR, "stage1_scaffold.jsonl")
+DATASET_ROOT = "/mnt/d/datasets/WebSight/v0.2_split/train"
+OUTPUT_DIR = "../sft_data/raw_data"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "stage1_scaffold_train.jsonl")
 
 INSTRUCTION_TEMPLATE = (
     "You are a professional frontend code generation expert. "

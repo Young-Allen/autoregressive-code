@@ -1,0 +1,31 @@
+paths:
+  model_id: "/mnt/d/models/Qwen2.5-Coder-14B-Instruct"
+  stage1_lora_path: "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-Scaffold-Stage1-v5/checkpoint-2000"
+  stage2_lora_path: "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-NodeExpansion-Stage2-v1/checkpoint-500"
+  dataset_path: "/mnt/d/code/Autoregressive-Design-to-Code/sft_data/v2/stage2_slot_fill_test.jsonl"
+  hf_datasets_cache: "/mnt/d/hf_cache/datasets"
+  hf_hub_cache: "/mnt/d/hf_cache/hub"
+  transformers_cache: "/mnt/d/hf_cache/hub"
+
+stage1:
+  merge_stage1_lora: true
+
+prompt:
+  system_prompt: >
+    You are a professional frontend code generation expert. Generate the full HTML content for the target scaffold node based on the webpage description and the existing scaffold.
+  use_dataset_instruction: true
+
+tokenizer:
+  use_fast: false
+  trust_remote_code: true
+  padding_side: "right"
+
+model:
+  trust_remote_code: true
+  dtype: "bfloat16"
+
+generation:
+  max_new_tokens: 1024
+  do_sample: false
+  temperature: 0.7
+  top_p: 0.9
