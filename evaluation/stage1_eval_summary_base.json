@@ -1,0 +1,5 @@
+{
+  "num_samples": 10000,
+  "dom_tree_similarity_mean": 0.05738031441769444,
+  "codebleu_mean": 0.0012261260772006863
+}
