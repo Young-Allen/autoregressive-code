@@ -23,30 +23,25 @@ STAGE2_LORA_PATH = "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Cod
 USE_STAGE1_LORA = True
 USE_STAGE2_LORA = True
 
-DEVICE = "cuda:5"
+DEVICE = "cuda:7"
 
 # =========================
 # 示例输入：只需要给网页描述
 # =========================
 WEBPAGE_IDEA = (
-    "Real Estate Brokerage: A multi-column layout featuring prominent images and details "
-    "of properties for sale or rent. A search bar is located in the top right corner, "
-    "along with user account information. The footer includes links to testimonials, FAQs, "
-    "and social media."
+    "Restaurant Website: A warm, inviting design with a high-quality food image as the background. The top navigation bar displays the restaurant's menu, contact information, and online ordering system. The main content area showcases menu items, customer reviews, and special offers. The footer includes a location map, contact form, and social media links."
 )
 
 # 第一阶段任务 instruction
 STAGE1_INSTRUCTION = (
     "You are a professional frontend code generation expert. "
-    "Generate the webpage scaffold structure based on the user's description, "
-    "including both the scaffold node list and the corresponding scaffold HTML."
+    "Generate the webpage scaffold structure based on the user's description, including both the scaffold node list and the corresponding scaffold HTML."
 )
 
 # 第二阶段任务 instruction
 STAGE2_INSTRUCTION = (
     "You are a professional frontend code generation expert. "
-    "Generate the full HTML content for the target scaffold node based on the webpage "
-    "description and the existing scaffold."
+    "Generate the full HTML content for the target scaffold node based on the webpage description and the existing scaffold."
 )
 
 

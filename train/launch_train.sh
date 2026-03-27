@@ -25,3 +25,6 @@ deepspeed --num_gpus=4 \
     --max_seq_length 4096 \
     --lora_r 16 \
     --lora_alpha 32
+
+
+deepspeed --num_gpus 8 train_stage2_scaffold_to_full.py --config configs/stage2_scaffold_to_full.yaml

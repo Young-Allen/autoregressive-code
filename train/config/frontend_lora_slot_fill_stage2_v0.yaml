@@ -1,12 +1,12 @@
 experiment:
-  name: "Qwen2.5-14B-NodeExpansion-LoRA-Stage2-v1"
+  name: "Qwen2.5-14B-LoRA-Stage2-v2"
   seed: 42
 
 paths:
   model_id: "/mnt/d/models/Qwen2.5-Coder-14B-Instruct"
   stage1_lora_path: "../../output/Qwen2.5-Coder-Scaffold-Stage1-v5/checkpoint-4000"
   dataset_path: "../../sft_data/v2/stage2_slot_fill_train.jsonl"
-  output_dir: "../../output/Qwen2.5-Coder-NodeExpansion-Stage2-v1"
+  output_dir: "../../output/Qwen2.5-Coder-NodeExpansion-Stage2-v2"
   hf_datasets_cache: "/mnt/d/hf_cache/datasets"
   hf_hub_cache: "/mnt/d/hf_cache/hub"
   transformers_cache: "/mnt/d/hf_cache/hub"

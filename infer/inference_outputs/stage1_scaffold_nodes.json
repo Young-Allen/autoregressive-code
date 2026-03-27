@@ -1,0 +1,14 @@
+[
+  {
+    "node_id": 0,
+    "node": "<header class=\"bg-white shadow\"></header>"
+  },
+  {
+    "node_id": 1,
+    "node": "<main class=\"max-w-7xl mx-auto py-6 sm:px-6 lg:px-8\"></main>"
+  },
+  {
+    "node_id": 2,
+    "node": "<footer class=\"bg-white shadow\"></footer>"
+  }
+]

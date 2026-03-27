@@ -16,12 +16,12 @@ CONFIG_PATH = "../output/Qwen2.5-Coder-NodeExpansion-Stage2-v1/used_config.yaml"
 STAGE1_LORA_PATH = "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-Scaffold-Stage1-v5/checkpoint-2000"
 
 # 第二阶段 LoRA（直接加载用于推理）
-STAGE2_LORA_PATH = "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-NodeExpansion-Stage2-v1/checkpoint-500"
+STAGE2_LORA_PATH = "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-NodeExpansion-Stage2-v1/checkpoint-3000"
 
 USE_STAGE1_LORA = True
 USE_STAGE2_LORA = True
 
-DEVICE = "cuda:5"
+DEVICE = "cuda:0"
 
 example = {
     "instruction": (
@@ -162,7 +162,7 @@ def main():
     # 先合并第一阶段 LoRA
     # =========================
     if USE_STAGE1_LORA:
-        print(f"正在强制合并 Stage1 LoRA adapter: {STAGE1_LORA_PATH}")
+        print(f"正在合并 Stage1 LoRA adapter: {STAGE1_LORA_PATH}")
         model = PeftModel.from_pretrained(model, STAGE1_LORA_PATH)
         model = model.merge_and_unload()
         print("Stage1 LoRA 合并完成。")

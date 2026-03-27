@@ -18,8 +18,7 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "stage1_scaffold_train.jsonl")
 
 INSTRUCTION_TEMPLATE = (
     "You are a professional frontend code generation expert. "
-    "Generate the webpage scaffold structure based on the user's description, "
-    "including both the scaffold node list and the corresponding scaffold HTML."
+    "Generate the webpage scaffold structure based on the user's description, including both the scaffold node list and the corresponding scaffold HTML."
 )
 
 

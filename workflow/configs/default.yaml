@@ -1,0 +1,37 @@
+# Default configuration for the multi-agent frontend code generation pipeline
+
+# Model paths
+model:
+  config_path_stage1: "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-Scaffold-Stage1-v5/used_config.yaml"
+  config_path_stage2: "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-NodeExpansion-Stage2-v1/used_config.yaml"
+  stage1_lora_path: "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-Scaffold-Stage1-v5/checkpoint-3000"
+  stage2_lora_path: "/mnt/d/code/Autoregressive-Design-to-Code/output/Qwen2.5-Coder-NodeExpansion-Stage2-v1/checkpoint-500"
+  device: "cuda:4"
+
+# Pipeline settings
+pipeline:
+  output_dir: "./runs"
+  target_mode: "html"  # or "react"
+  enable_rewriter: true
+  enable_validation: true
+
+# Input rewriter settings
+rewriter:
+  model_path: null  # Will use global model by default
+
+# Generation settings
+generation:
+  stage1:
+    max_new_tokens: 256
+    do_sample: false
+
+  stage2:
+    max_new_tokens: 1024
+    do_sample: true
+
+# Retry settings
+retry:
+  rewriter: 1
+  stage1: 1
+  stage2: 1
+  runtime_completion: 1

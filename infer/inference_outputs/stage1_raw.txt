@@ -1,0 +1,39 @@
+Scaffold nodes:
+[
+  {
+    "node_id": 0,
+    "node": "<header class=\"bg-white shadow\"></header>"
+  },
+  {
+    "node_id": 1,
+    "node": "<main class=\"max-w-7xl mx-auto py-6 sm:px-6 lg:px-8\"></main>"
+  },
+  {
+    "node_id": 2,
+    "node": "<footer class=\"bg-white shadow\"></footer>"
+  }
+]
+
+Scaffold HTML:
+<html>
+<head>
+<title>Restaurant Website</title>
+</head>
+<body class="bg-gray-100">
+<header class="bg-white shadow">
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+<h1 class="text-3xl font-bold text-gray-900">Welcome to our restaurant</h1>
+</div>
+</header>
+<main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+<p class="text-lg text-gray-500">
+            At our restaurant, we believe in the power of good food to bring people together. Our menu is inspired by the seasons, featuring fresh, locally sourced ingredients. We offer a wide variety of dishes, from classic favorites to innovative creations. Whether you're in the mood for a hearty pasta dish or a light and refreshing salad, we have something for everyone.
+        </p>
+</main>
+<footer class="bg-white shadow">
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+<p class="text-sm text-gray-500">© 2022 Restaurant Name. All rights reserved.</p>
+</div>
+</footer>
+</body>
+</html>

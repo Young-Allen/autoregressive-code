@@ -90,15 +90,57 @@ from tqdm import tqdm
 # =========================
 
 DATASET_ROOT = "/mnt/d/datasets/WebSight/v0.2"
-OUTPUT_DIR = "../sft_data_v1"
-OUTPUT_PATH = os.path.join(OUTPUT_DIR, "websight_stage1_sft_v1.jsonl")
+OUTPUT_DIR = "../sft_data/v3"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "websight_sft_total.jsonl")
 
-INSTRUCTION_TEMPLATE = (
-    "Generate a runnable HTML structural scaffold based on the webpage idea. "
-    "Keep the HTML root, stylesheet link tags, the body-to-skeleton path, "
-    "the parallel skeleton DOM elements, and their original class attributes. "
-    "Do not include text content, explanations, or deep nested content."
-)
+STAGE1_INSTRUCTION = """You are a professional frontend code generation expert.
+
+Generate a shallow HTML scaffold based on the user's webpage idea.
+
+Requirements:
+- Output only HTML.
+- Keep the html root, required stylesheet link tags, and the body-to-layout path.
+- Include only the major structural layout elements needed to represent the page skeleton.
+- Preserve shallow layout hierarchy and meaningful layout-related class attributes.
+- Use empty elements for scaffold blocks.
+- The scaffold should be directly renderable in a browser.
+
+Do not include:
+- text content
+- placeholder text
+- explanations
+- comments
+- images with src content
+- buttons with labels
+- forms with filled fields
+- deep nested content
+- detailed component internals
+
+Focus on high-level page structure such as header, hero, main sections, columns, cards containers, and footer.
+"""
+
+STAGE2_INSTRUCTION = """You are a professional frontend code generation expert.
+
+Generate the final runnable HTML webpage based on the user's webpage idea and the provided structural scaffold.
+
+Requirements:
+- Use the scaffold as the structural foundation of the page.
+- Expand the scaffold into a complete, realistic, and visually coherent webpage.
+- Preserve the overall layout structure and major DOM organization from the scaffold.
+- Fill in appropriate content, sections, components, and styling details according to the webpage idea.
+- The result must be valid, browser-renderable HTML.
+
+When appropriate:
+- add meaningful headings, paragraphs, buttons, cards, lists, navigation items, forms, and footer content
+- use realistic placeholder text consistent with the webpage idea
+- use suitable public image URLs for visual sections if images are needed
+
+Do not:
+- output explanations
+- output markdown
+- ignore the provided scaffold structure
+- produce only a shallow skeleton
+"""
 
 
 # =========================
@@ -271,11 +313,14 @@ def extract_runnable_scaffold(html: str) -> Optional[str]:
 # 构造训练样本
 # =========================
 
-def build_sample(idea: str, scaffold: str) -> dict:
+def build_sample(sample_id: int, idea: str, scaffold: str, gt_html: str) -> dict:
     return {
-        "instruction": INSTRUCTION_TEMPLATE,
+        "id": sample_id,
+        "stage1_instruction": STAGE1_INSTRUCTION,
+        "stage2_instruction": STAGE2_INSTRUCTION,
         "input": idea.strip(),
         "output": scaffold.strip(),
+        "gt": gt_html.strip(),
     }
 
 
@@ -319,7 +364,7 @@ def main():
                     failed_count += 1
                     continue
 
-                sample = build_sample(idea, scaffold)
+                sample = build_sample(kept_count, idea, scaffold, html)
                 fout.write(json.dumps(sample, ensure_ascii=False) + "\n")
                 kept_count += 1
 
